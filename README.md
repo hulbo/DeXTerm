@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/images/icon.svg" width="120" alt="DeXTerm 아이콘"></p>
+
 # DeXTerm
 
 **안드로이드 휴대폰과 삼성 덱스(DeX)에서 쓰는 PuTTY 같은 SSH 터미널.** 무료이고 광고가 없습니다.

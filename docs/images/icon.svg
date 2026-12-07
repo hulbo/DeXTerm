@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="18 18 72 72">
+  <!-- 앱 아이콘(app/src/main/res/drawable/ic_launcher_*.xml)과 같은 도형. 바깥 모양은 둥근 사각. -->
+  <defs>
+    <linearGradient id="bg" x1="18" y1="18" x2="90" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#27507F"/>
+      <stop offset="1" stop-color="#0B1420"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="54" cy="49" r="31" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8AE234" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#8AE234" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="shape">
+      <rect x="18" y="18" width="72" height="72" rx="20"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#shape)">
+    <rect width="108" height="108" fill="url(#bg)"/>
+    <circle cx="54" cy="49" r="31" fill="url(#glow)"/>
+    <g transform="translate(54 54) scale(0.92) translate(-54 -54)">
+      <rect x="28" y="30" width="52" height="38" rx="5" fill="#E9EEF3"/>
+      <rect x="31" y="33" width="46" height="32" rx="2.5" fill="#0D1117"/>
+      <path d="M49,68 H59 L61,75 H47 Z" fill="#B8C4D0"/>
+      <rect x="40" y="75" width="28" height="4" rx="2" fill="#E9EEF3"/>
+      <path d="M41,42 L49,49 L41,56" fill="none" stroke="#8AE234" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="53" y="53" width="14" height="4" rx="1" fill="#E9EEF3"/>
+    </g>
+  </g>
+</svg>

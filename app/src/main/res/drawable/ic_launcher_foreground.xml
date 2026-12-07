@@ -1,30 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 적응형 아이콘 전경(108dp). 안전 영역(지름 66dp) 안에 터미널 창과 ">_" 를 그린다. -->
+<!--
+  적응형 아이콘 전경(108dp): 데스크톱 모니터(덱스) 화면에 터미널 프롬프트 ">_"(Term).
+  모든 모양(원·스쿼클·둥근 사각)에서 잘리지 않게 안전 영역(지름 66dp) 안에 들어가도록 92% 로 줄여 그린다.
+  docs/images/icon.svg 와 같은 도형이다.
+-->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path
-        android:fillColor="#FF0F1115"
-        android:strokeColor="#FF8AE234"
-        android:strokeWidth="2.5"
-        android:pathData="M36,33 h36 a6,6 0 0 1 6,6 v30 a6,6 0 0 1 -6,6 h-36 a6,6 0 0 1 -6,-6 v-30 a6,6 0 0 1 6,-6 z" />
-    <path
-        android:strokeColor="#998AE234"
-        android:strokeWidth="2"
-        android:pathData="M30,41 H78" />
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#FF8AE234"
-        android:strokeWidth="3.5"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:pathData="M38,49 L46,55 L38,61" />
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#FFE0E0E0"
-        android:strokeWidth="3.5"
-        android:strokeLineCap="round"
-        android:pathData="M50,63 H64" />
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="0.92"
+        android:scaleY="0.92">
+        <!-- 모니터 테두리 -->
+        <path
+            android:fillColor="#FFE9EEF3"
+            android:pathData="M33,30 H75 A5,5 0 0 1 80,35 V63 A5,5 0 0 1 75,68 H33 A5,5 0 0 1 28,63 V35 A5,5 0 0 1 33,30 Z" />
+        <!-- 화면 -->
+        <path
+            android:fillColor="#FF0D1117"
+            android:pathData="M33.5,33 H74.5 A2.5,2.5 0 0 1 77,35.5 V62.5 A2.5,2.5 0 0 1 74.5,65 H33.5 A2.5,2.5 0 0 1 31,62.5 V35.5 A2.5,2.5 0 0 1 33.5,33 Z" />
+        <!-- 받침대 목 -->
+        <path
+            android:fillColor="#FFB8C4D0"
+            android:pathData="M49,68 H59 L61,75 H47 Z" />
+        <!-- 받침대 -->
+        <path
+            android:fillColor="#FFE9EEF3"
+            android:pathData="M42,75 H66 A2,2 0 0 1 66,79 H42 A2,2 0 0 1 42,75 Z" />
+        <!-- 프롬프트 > -->
+        <path
+            android:fillColor="#00000000"
+            android:strokeColor="#FF8AE234"
+            android:strokeWidth="4.2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M41,42 L49,49 L41,56" />
+        <!-- 커서 _ -->
+        <path
+            android:fillColor="#FFE9EEF3"
+            android:pathData="M54,53 H66 A1,1 0 0 1 67,54 V56 A1,1 0 0 1 66,57 H54 A1,1 0 0 1 53,56 V54 A1,1 0 0 1 54,53 Z" />
+    </group>
 </vector>

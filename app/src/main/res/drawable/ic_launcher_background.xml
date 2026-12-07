@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 적응형 아이콘 배경(108dp): 남색 대각선 그라데이션 + 모니터 뒤로 은은한 초록 빛. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:pathData="M0,0 H108 V108 H0 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="18"
+                android:startY="18"
+                android:endX="90"
+                android:endY="90">
+                <item android:offset="0" android:color="#FF27507F" />
+                <item android:offset="1" android:color="#FF0B1420" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M23,49 A31,31 0 1 0 85,49 A31,31 0 1 0 23,49 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="54"
+                android:centerY="49"
+                android:gradientRadius="31">
+                <item android:offset="0" android:color="#4D8AE234" />
+                <item android:offset="1" android:color="#008AE234" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>
