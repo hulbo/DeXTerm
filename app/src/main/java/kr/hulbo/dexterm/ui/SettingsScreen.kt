@@ -200,7 +200,7 @@ fun SettingsScreen(onBack: () -> Unit) {
                         when (it) {
                             Settings.EXTRA_ALWAYS -> "항상 표시"
                             Settings.EXTRA_NEVER -> "표시 안 함"
-                            else -> "자동 (물리 키보드가 없을 때만)"
+                            else -> "자동 (휴대폰 터치에서만 · 덱스와 물리 키보드에서는 숨김)"
                         }
                     },
                     onSelect = { st.extraKeys = it },

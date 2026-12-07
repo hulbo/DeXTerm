@@ -250,7 +250,8 @@ class TerminalView @JvmOverloads constructor(
     }
 
     override fun onPrompt(session: SshSession) {
-        if (session === this.session && !hasHardwareKeyboard()) showKeyboard()
+        // 비밀번호 등을 물을 때 화면 키보드를 띄운다. 물리 키보드가 있거나 덱스·PC 화면이면 띄우지 않는다.
+        if (session === this.session && !hasHardwareKeyboard() && !DesktopMode.isDesktop(context)) showKeyboard()
     }
 
     override fun onRemoteClipboard(session: SshSession, text: String) {

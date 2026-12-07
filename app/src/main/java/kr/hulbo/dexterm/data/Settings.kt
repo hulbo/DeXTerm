@@ -36,7 +36,7 @@ class Settings(context: Context) {
         get() = sp.getString("rightClick", RIGHT_PASTE)!!
         set(v) { sp.edit().putString("rightClick", v).apply(); changed() }
 
-    /** 화면 아래 특수키 줄: [EXTRA_AUTO](물리 키보드가 없을 때만) / [EXTRA_ALWAYS] / [EXTRA_NEVER]. */
+    /** 화면 아래 특수키 줄: [EXTRA_AUTO](휴대폰 터치에서만, 덱스·물리 키보드에서는 숨김) / [EXTRA_ALWAYS] / [EXTRA_NEVER]. */
     var extraKeys: String
         get() = sp.getString("extraKeys", EXTRA_AUTO)!!
         set(v) { sp.edit().putString("extraKeys", v).apply(); changed() }

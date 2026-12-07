@@ -47,6 +47,7 @@ import kr.hulbo.dexterm.data.QuickConnect
 import kr.hulbo.dexterm.data.Settings
 import kr.hulbo.dexterm.ssh.SessionManager
 import kr.hulbo.dexterm.ssh.SshSession
+import kr.hulbo.dexterm.view.DesktopMode
 import kr.hulbo.dexterm.view.EditModeView
 import kr.hulbo.dexterm.view.ExtraKeysView
 import kr.hulbo.dexterm.view.TerminalView
@@ -206,9 +207,12 @@ class TerminalActivity : ComponentActivity(), TerminalView.Host, EditModeView.Li
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
             val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
             v.setPadding(bars.left, bars.top, bars.right, maxOf(bars.bottom, ime.bottom))
-            val imeNow = insets.isVisible(WindowInsetsCompat.Type.ime())
-            if (imeNow != imeVisible) {
-                imeVisible = imeNow
+            // 자판 크기의 화면 키보드가 아래에 붙어 있는지(물리 키보드용 작은 도구 막대·떠 있는 키보드는 제외).
+            val imeHeight = ime.bottom - bars.bottom
+            val docked = insets.isVisible(WindowInsetsCompat.Type.ime()) &&
+                imeHeight > DOCKED_IME_MIN_DP * resources.displayMetrics.density
+            if (docked != softKeyboardDocked) {
+                softKeyboardDocked = docked
                 v.post { updateExtraKeys() }
             }
             WindowInsetsCompat.CONSUMED
@@ -466,15 +470,19 @@ class TerminalActivity : ComponentActivity(), TerminalView.Host, EditModeView.Li
         updateExtraKeys()
     }
 
-    /** 화면(소프트) 키보드가 지금 떠 있는지. */
-    private var imeVisible = false
+    /** 자판 크기의 화면(소프트) 키보드가 지금 화면 아래에 붙어 있는지. */
+    private var softKeyboardDocked = false
 
     private fun updateExtraKeys() {
         val show = extraKeysOverride ?: when (App.settings.extraKeys) {
             Settings.EXTRA_ALWAYS -> true
             Settings.EXTRA_NEVER -> false
-            // 자동: 물리 키보드가 없거나, 있어도 화면 키보드를 띄웠으면 보인다.
-            else -> !terminal.hasHardwareKeyboard() || imeVisible
+            // 자동: 덱스·PC 에서는 숨기고, 휴대폰은 물리 키보드가 없거나 화면 키보드로 칠 때만 보인다.
+            else -> DesktopMode.autoShowExtraKeys(
+                desktop = DesktopMode.isDesktop(this),
+                hardwareKeyboard = terminal.hasHardwareKeyboard(),
+                softKeyboardDocked = softKeyboardDocked,
+            )
         }
         // 편집 모드에서는 특수키가 터미널로 가므로 숨긴다.
         val editing = ::editMode.isInitialized && editMode.isOpen
@@ -684,6 +692,9 @@ class TerminalActivity : ComponentActivity(), TerminalView.Host, EditModeView.Li
         private const val M_HOSTS = 10
         private const val M_SETTINGS = 11
         private const val M_EDIT = 12
+
+        /** 이보다 높으면(dp) 자판이 보이는 화면 키보드로 본다. 물리 키보드용 도구 막대는 이보다 낮다. */
+        private const val DOCKED_IME_MIN_DP = 120
 
         fun open(context: Context, session: SshSession, newWindow: Boolean = false) {
             val i = Intent(context, TerminalActivity::class.java).putExtra(EXTRA_SESSION_ID, session.id)
