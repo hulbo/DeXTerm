@@ -10,6 +10,7 @@ DeXTerm 은 윈도우의 PuTTY 를 쓰던 그대로 **주소 하나 넣고 접�
 |---|---|
 | ![터미널](docs/images/terminal.png) | ![편집 모드](docs/images/edit-mode.png) |
 
+- 내려받기 → **[최신 릴리스의 APK](https://github.com/hulbo/DeXTerm/releases/latest)**
 - 설치 방법 → **[docs/INSTALL.md](docs/INSTALL.md)**
 - 요구 사항: Android 8.0(API 26) 이상. 삼성 덱스, 갤럭시 탭, 폴더블, 크롬북, 일반 휴대폰 모두 지원
 
