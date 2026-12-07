@@ -23,6 +23,7 @@ import android.view.MotionEvent
 import android.view.PointerIcon
 import android.view.ScaleGestureDetector
 import android.view.View
+import android.view.ViewConfiguration
 import android.view.inputmethod.BaseInputConnection
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputConnection
@@ -52,7 +53,8 @@ import kotlin.math.sign
  * 마우스(덱스): 왼쪽 드래그 = 선택(놓으면 자동 복사), 더블클릭 = 단어, 트리플클릭 = 줄,
  *               오른쪽 클릭 = 붙여넣기(PuTTY 와 같음), 가운데 클릭 = 붙여넣기, Ctrl+휠 = 글자 크기.
  * 키보드: Ctrl+Shift+C/V, Ctrl+Insert/Shift+Insert = 복사/붙여넣기, Shift+PgUp/PgDn = 스크롤.
- * 터치: 길게 누르기/두 번 탭 = 단어 선택(핸들로 범위 조절), 드래그 = 스크롤, 두 손가락 = 확대/축소.
+ * 터치: 길게 누르기/두 번 탭 = 단어 선택(핸들로 범위 조절), 드래그 = 스크롤, 두 손가락 벌리기 = 확대/축소,
+ *       두 손가락으로 톡 = 바로 붙여넣기(트랙패드의 오른쪽 클릭과 같은 제스처라 PuTTY 처럼 동작).
  */
 class TerminalView @JvmOverloads constructor(
     context: Context,
@@ -102,6 +104,12 @@ class TerminalView @JvmOverloads constructor(
     private var dragMovesAnchor = false
     private var actionMode: ActionMode? = null
     private var clearingSelection = false
+    /** 길게 누른 뒤 손가락을 떼지 않고 끌어 범위를 넓히는 중. */
+    private var longPressDragging = false
+    private var wordStartAbs = 0L
+    private var wordStartCol = 0
+    private var wordEndAbs = 0L
+    private var wordEndCol = 0
 
     // ── 마우스 ──
     private var mouseSelecting = false
@@ -117,6 +125,10 @@ class TerminalView @JvmOverloads constructor(
 
     private var scaling = false
     private var scaleAccum = 1f
+    private val twoFingerTap = TwoFingerTap(
+        slop = ViewConfiguration.get(context).scaledTouchSlop.toFloat(),
+        maxDurationMs = maxOf(450L, ViewConfiguration.getLongPressTimeout().toLong()),
+    )
 
     private val density = resources.displayMetrics.density
     private val handleRadius = 11f * density
@@ -407,7 +419,6 @@ class TerminalView @JvmOverloads constructor(
         setSelection(start, 0, end, emu.cols - 1)
     }
 
-    /** 선택한 글자를 클립보드로. */
     /** 지금 선택한 글자(없으면 null). */
     fun selectedText(): String? {
         val emu = session?.emulator ?: return null
@@ -421,6 +432,7 @@ class TerminalView @JvmOverloads constructor(
         return emu.getText(-emu.screen.history, 0, emu.rows - 1, emu.cols - 1).trimEnd('\n', ' ')
     }
 
+    /** 선택한 글자를 클립보드로. */
     fun copySelection(showToast: Boolean = true): Boolean {
         val emu = session?.emulator ?: return false
         val r = selectionRange(emu) ?: return false
@@ -435,10 +447,12 @@ class TerminalView @JvmOverloads constructor(
     /** 클립보드 내용을 서버로 보낸다. */
     fun paste() {
         val s = session ?: return
-        val clip = clipboard.primaryClip ?: return
-        if (clip.itemCount == 0) return
-        val text = clip.getItemAt(0).coerceToText(context)?.toString().orEmpty()
-        if (text.isEmpty()) return
+        val clip = clipboard.primaryClip
+        val text = if (clip == null || clip.itemCount == 0) "" else clip.getItemAt(0).coerceToText(context)?.toString().orEmpty()
+        if (text.isEmpty()) {
+            host?.showMessage(context.getString(R.string.clipboard_empty))
+            return
+        }
         val go = {
             if (s.isPrompting) s.write(text) else s.write(s.emulator.preparePaste(text))
             scrollToBottom()
@@ -743,6 +757,10 @@ class TerminalView @JvmOverloads constructor(
             if (scaling) return
             performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
             beginTouchSelection(e)
+            // 손가락을 떼지 않고 끌면 거기까지 넓힌다(윈도우 터미널·PuTTY 의 드래그 선택과 같은 모양).
+            longPressDragging = selActive
+            wordStartAbs = anchorAbs; wordStartCol = anchorCol
+            wordEndAbs = headAbs; wordEndCol = headCol
         }
 
         override fun onScroll(e1: MotionEvent?, e2: MotionEvent, dx: Float, dy: Float): Boolean {
@@ -769,6 +787,7 @@ class TerminalView @JvmOverloads constructor(
         override fun onScaleBegin(detector: ScaleGestureDetector): Boolean {
             scaling = true
             scaleAccum = 1f
+            twoFingerTap.cancel()
             return true
         }
 
@@ -821,9 +840,73 @@ class TerminalView @JvmOverloads constructor(
         invalidate()
     }
 
+    /** 두 손가락 탭 감지기에 이벤트를 넘기고, 방금 손가락이 다 떨어지며 탭이 완성되었으면 true. */
+    private fun feedTwoFingerTap(e: MotionEvent): Boolean {
+        when (e.actionMasked) {
+            MotionEvent.ACTION_DOWN -> twoFingerTap.onDown(e.getPointerId(0), e.x, e.y, e.eventTime)
+            MotionEvent.ACTION_POINTER_DOWN -> {
+                val i = e.actionIndex
+                twoFingerTap.onPointerDown(e.getPointerId(i), e.getX(i), e.getY(i), e.eventTime)
+            }
+            MotionEvent.ACTION_MOVE -> for (i in 0 until e.pointerCount) twoFingerTap.onMove(e.getPointerId(i), e.getX(i), e.getY(i))
+            MotionEvent.ACTION_POINTER_UP -> twoFingerTap.onPointerUp(e.eventTime)
+            MotionEvent.ACTION_UP -> return twoFingerTap.onUp(e.eventTime)
+            MotionEvent.ACTION_CANCEL -> twoFingerTap.cancel()
+        }
+        return false
+    }
+
+    /** 두 손가락 탭 = PuTTY 의 오른쪽 클릭. 설정의 "오른쪽 클릭" 동작(바로 붙여넣기 / 메뉴)을 그대로 따른다. */
+    private fun onTwoFingerTap(x: Float, y: Float) {
+        performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK)
+        if (selActive || touchSelection) clearSelection()
+        if (App.settings.rightClick == Settings.RIGHT_MENU) host?.onShowContextMenu(x, y) else paste()
+    }
+
+    /** 길게 누른 채 끄는 동안: 처음 잡은 단어를 기준으로 손가락 위치까지 선택을 넓힌다. */
+    private fun extendDragSelection(x: Float, y: Float) {
+        if (session == null) return
+        if (actionMode != null) finishActionMode() // 끄는 동안에는 메뉴가 글자를 가리지 않게 숨긴다
+        if (y < paddingTop) scrollBy(1) else if (y > height - paddingBottom) scrollBy(-1)
+        val a = absOf(screenRowAt(y) - scrollOffset)
+        val c = colAt(x)
+        val beforeWord = a < wordStartAbs || (a == wordStartAbs && c < wordStartCol)
+        val afterWord = a > wordEndAbs || (a == wordEndAbs && c > wordEndCol)
+        when {
+            beforeWord -> { anchorAbs = wordEndAbs; anchorCol = wordEndCol; headAbs = a; headCol = c }
+            afterWord -> { anchorAbs = wordStartAbs; anchorCol = wordStartCol; headAbs = a; headCol = c }
+            else -> { anchorAbs = wordStartAbs; anchorCol = wordStartCol; headAbs = wordEndAbs; headCol = wordEndCol }
+        }
+        selActive = true
+        invalidate()
+    }
+
+    /** 손가락으로 고르기를 마쳤을 때: 설정이 켜져 있으면 PuTTY 처럼 바로 복사하고, 복사/붙여넣기 메뉴를 띄운다. */
+    private fun touchSelectionFinished() {
+        if (selActive && App.settings.copyOnSelect) copySelection(showToast = true)
+        startSelectionActionMode()
+    }
+
     private fun onTouch(e: MotionEvent): Boolean {
         scaleDetector.onTouchEvent(e)
+        if (feedTwoFingerTap(e)) {
+            draggingHandle = 0
+            longPressDragging = false
+            gestures.onTouchEvent(e) // 두 번째 손가락이 닿을 때 탭·길게 누르기는 이미 취소되었으므로 상태만 정리된다.
+            onTwoFingerTap(e.x, e.y)
+            return true
+        }
+        if (longPressDragging && e.actionMasked != MotionEvent.ACTION_DOWN) {
+            when (e.actionMasked) {
+                MotionEvent.ACTION_MOVE -> if (e.pointerCount == 1) extendDragSelection(e.x, e.y)
+                MotionEvent.ACTION_UP -> { longPressDragging = false; touchSelectionFinished() }
+                MotionEvent.ACTION_CANCEL, MotionEvent.ACTION_POINTER_DOWN -> longPressDragging = false
+            }
+            gestures.onTouchEvent(e) // 길게 누르기 중의 움직임은 무시하고, 손을 떼면 상태를 정리한다
+            return true
+        }
         if (e.actionMasked == MotionEvent.ACTION_DOWN) {
+            longPressDragging = false
             scroller.forceFinished(true)
             scrollRemainder = 0f
             draggingHandle = if (touchSelection && selActive) hitHandle(e.x, e.y) else 0
@@ -836,7 +919,11 @@ class TerminalView @JvmOverloads constructor(
         if (draggingHandle != 0) {
             when (e.actionMasked) {
                 MotionEvent.ACTION_MOVE -> moveHandle(e.x, e.y)
-                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                MotionEvent.ACTION_UP -> {
+                    draggingHandle = 0
+                    touchSelectionFinished()
+                }
+                MotionEvent.ACTION_CANCEL -> {
                     draggingHandle = 0
                     if (actionMode == null) startSelectionActionMode() else actionMode?.invalidateContentRect()
                 }

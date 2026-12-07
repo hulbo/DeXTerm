@@ -39,6 +39,7 @@
     <string name="connect">접속</string>
     <string name="manage_hosts">호스트 관리…</string>
     <string name="paste_confirm_title">%1$d줄을 붙여넣을까요?</string>
+    <string name="clipboard_empty">클립보드가 비어 있습니다</string>
     <string name="next_tab">다음 탭</string>
     <string name="scroll_up_page">한 화면 위로</string>
     <string name="scroll_down_page">한 화면 아래로</string>

@@ -169,14 +169,14 @@ fun SettingsScreen(onBack: () -> Unit) {
                 SwitchRow("터미널을 보는 동안 화면 켜두기", null, keepScreenOn, { st.keepScreenOn = it })
 
                 HorizontalDivider(Modifier.padding(vertical = 6.dp))
-                SectionTitle("마우스 · 클립보드 (덱스)")
+                SectionTitle("마우스 · 클립보드")
                 SwitchRow(
                     "선택하면 바로 복사",
-                    "PuTTY 처럼 마우스로 드래그해 선택하는 순간 클립보드에 복사합니다. 더블클릭 = 단어, 세 번 클릭 = 줄.",
+                    "PuTTY 처럼 마우스로 끌거나, 손가락으로 길게 누른 채 끌어 선택을 마치면 바로 클립보드에 복사합니다. 더블클릭 = 단어, 세 번 클릭 = 줄.",
                     copyOnSelect, { st.copyOnSelect = it },
                 )
                 Dropdown(
-                    label = "마우스 오른쪽 버튼",
+                    label = "마우스 오른쪽 클릭 · 두 손가락 탭",
                     options = listOf(Settings.RIGHT_PASTE, Settings.RIGHT_MENU),
                     selected = rightClick,
                     labelOf = { if (it == Settings.RIGHT_PASTE) "붙여넣기 (PuTTY 방식)" else "메뉴 열기 (복사/붙여넣기/…)" },
