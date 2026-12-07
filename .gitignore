@@ -1,0 +1,25 @@
+*.iml
+.gradle/
+.kotlin/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+/app/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+*.hprof
+
+# 릴리스 서명 키 — 절대 저장소에 올리지 않는다.
+*.jks
+*.keystore
+*.p12
+/signing/
+keystore.properties
+
+# 로컬 테스트 산출물
+/screenshots-local/
+
+# 휴대폰에 옮길 APK 를 모아 두는 로컬 폴더
+/dist/
