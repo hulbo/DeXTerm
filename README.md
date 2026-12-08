@@ -17,7 +17,7 @@ DeskTerm 은 윈도우의 PuTTY 를 쓰던 그대로 **주소 하나 넣고 접�
 - 내려받기 → **[최신 릴리스의 APK](https://github.com/hulbo/DeskTerm/releases/latest)**
 - 설치 방법 → **[docs/INSTALL.md](docs/INSTALL.md)**
 - 휴대폰 · 덱스에서 기능 하나씩 확인하기 → **[docs/TESTING.md](docs/TESTING.md)**
-- Google Play 에 올리기 → **[docs/PLAY_STORE.md](docs/PLAY_STORE.md)** · 개인정보처리방침 → **[docs/PRIVACY.md](docs/PRIVACY.md)**
+- 스토어에 올리기 → **[갤럭시 스토어](docs/GALAXY_STORE.md)** · **[Google Play](docs/PLAY_STORE.md)** · 개인정보처리방침 → **[docs/PRIVACY.md](docs/PRIVACY.md)**
 - 요구 사항: Android 8.0(API 26) 이상. 삼성 덱스, 갤럭시 탭, 폴더블, 크롬북, 일반 휴대폰 모두 지원
 
 ---
@@ -185,7 +185,7 @@ app/src/main/java/kr/hulbo/deskterm/
 └── ui/                      Compose 화면(호스트, 호스트 편집, SSH 키, 설정, 오픈소스 라이선스)
 app/src/main/assets/licenses/ 앱에 싣는 오픈소스 라이선스 원문
 app/src/test/                단위 테스트(에뮬레이터, 주소 해석, 키, 실제 SSH 서버와의 통합 테스트)
-docs/store/                  Play 스토어용 아이콘(512×512)·그래픽 이미지(1024×500)
+docs/store/                  스토어용 아이콘(Play 정사각형 · 갤럭시 스쿼클, 512×512)·그래픽 이미지(1024×500)
 ```
 
 ## 사용한 오픈소스
