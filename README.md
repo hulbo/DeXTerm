@@ -1,11 +1,13 @@
-<p align="center"><img src="docs/images/icon.svg" width="120" alt="DeXTerm 아이콘"></p>
+<p align="center"><img src="docs/images/icon.svg" width="120" alt="DeskTerm 아이콘"></p>
 
-# DeXTerm
+# DeskTerm
 
 **안드로이드 휴대폰과 삼성 덱스(DeX)에서 쓰는 PuTTY 같은 SSH 터미널.** 무료이고 광고가 없습니다.
 
+> 1.1.0 부터 이름이 **DeXTerm → DeskTerm** 으로 바뀌었습니다(DeX 는 삼성전자의 상표라서). 저장소 주소와 패키지 이름은 그대로라 이전 버전에서 그대로 업데이트됩니다.
+
 앱 스토어의 SSH 앱들은 유료이거나, 복사·붙여넣기가 막혀 있거나, 붙여넣으려면 여러 번 눌러야 했습니다.
-DeXTerm 은 윈도우의 PuTTY 를 쓰던 그대로 **주소 하나 넣고 접속하고, 마우스로 긁으면 복사, 오른쪽 클릭이면 붙여넣기**가 되도록 만들었습니다.
+DeskTerm 은 윈도우의 PuTTY 를 쓰던 그대로 **주소 하나 넣고 접속하고, 마우스로 긁으면 복사, 오른쪽 클릭이면 붙여넣기**가 되도록 만들었습니다.
 휴대폰 터치에서는 **편집 모드**로 화면 내용을 일반 텍스트처럼 골라 복사하고, 보낼 명령을 고친 뒤 터미널로 보낼 수 있습니다.
 
 | 터미널 | 편집 모드 (복사·붙여넣기) |
@@ -15,6 +17,7 @@ DeXTerm 은 윈도우의 PuTTY 를 쓰던 그대로 **주소 하나 넣고 접�
 - 내려받기 → **[최신 릴리스의 APK](https://github.com/hulbo/DeXTerm/releases/latest)**
 - 설치 방법 → **[docs/INSTALL.md](docs/INSTALL.md)**
 - 휴대폰 · 덱스에서 기능 하나씩 확인하기 → **[docs/TESTING.md](docs/TESTING.md)**
+- Google Play 에 올리기 → **[docs/PLAY_STORE.md](docs/PLAY_STORE.md)** · 개인정보처리방침 → **[docs/PRIVACY.md](docs/PRIVACY.md)**
 - 요구 사항: Android 8.0(API 26) 이상. 삼성 덱스, 갤럭시 탭, 폴더블, 크롬북, 일반 휴대폰 모두 지원
 
 ---
@@ -74,7 +77,7 @@ TTF/OTF 글꼴 파일을 불러와 쓸 수 있습니다. 한글을 많이 보면
 - xterm 호환: 16색, 256색, 트루컬러, 굵게, 기울임, 밑줄, 반전, 취소선, 대체 화면(vim, less, htop), 스크롤 영역, 마우스 리포팅(SGR), bracketed paste, 창 제목(OSC 0/2)
 - 한글: 두 칸 폭, 조합(NFD 자모) 처리, 소프트 키보드에서 한글 입력, 서버 문자셋이 EUC-KR 이어도 변환
 - 스크롤백 기본 5,000줄(설정에서 100 ~ 100,000). 손가락으로 끌거나 마우스 휠, `Shift+PgUp/PgDn`
-- 색 구성: DeXTerm 다크, PuTTY 클래식, Solarized 다크/라이트, One 다크
+- 색 구성: DeskTerm 다크, PuTTY 클래식, Solarized 다크/라이트, One 다크
 - **여러 세션을 탭으로** 열고(`Ctrl+Shift+T`, `Ctrl+Tab`), 덱스에서는 **새 창**으로 띄워 나란히 놓을 수 있습니다. 탭을 길게 누르거나 오른쪽 클릭하면 메뉴(다시 연결, 새 창에서 열기, 닫기)가 나오고, 가운데 클릭은 탭을 닫습니다.
 - 앱을 내려도 연결이 끊기지 않도록 포그라운드 서비스로 유지하고, 알림에서 세션 수를 보여 줍니다(알림의 [모두 끊기]).
 - 끊기면 ⋮ 메뉴나 탭을 길게 눌러 나오는 메뉴의 [다시 연결] 로 같은 탭에서 다시 접속합니다.
@@ -152,6 +155,7 @@ RELEASE_KEY_PASSWORD=...
 
 ```powershell
 .\gradlew.bat assembleRelease        # app\build\outputs\apk\release\app-release.apk (약 4MB, R8 축소)
+.\gradlew.bat bundleRelease          # app\build\outputs\bundle\release\app-release.aab (Google Play 용)
 ```
 
 값이 없으면 release 빌드는 서명 없는 APK 로 나옵니다(설치는 debug APK 를 쓰세요). 같은 키로 서명해야 업데이트 설치가 되므로 **키 파일과 비밀번호는 따로 백업해 두세요.**
@@ -178,15 +182,26 @@ app/src/main/java/kr/hulbo/dexterm/
 ├── terminal/                xterm 에뮬레이터(파서, 화면 버퍼, 스크롤백, 글자 폭, 키 인코딩)
 ├── view/                    터미널 그리기·선택·입력(TerminalView), 편집 모드, 특수키 줄
 ├── data/                    호스트·키·설정 저장, known_hosts, 키스토어 암호화, 빠른 접속 주소 해석
-└── ui/                      Compose 화면(호스트, 호스트 편집, SSH 키, 설정)
+└── ui/                      Compose 화면(호스트, 호스트 편집, SSH 키, 설정, 오픈소스 라이선스)
+app/src/main/assets/licenses/ 앱에 싣는 오픈소스 라이선스 원문
 app/src/test/                단위 테스트(에뮬레이터, 주소 해석, 키, 실제 SSH 서버와의 통합 테스트)
+docs/store/                  Play 스토어용 아이콘(512×512)·그래픽 이미지(1024×500)
 ```
 
 ## 사용한 오픈소스
 
 | 라이브러리 | 용도 | 라이선스 |
 |---|---|---|
-| [JSch (mwiede fork)](https://github.com/mwiede/jsch) | SSH 프로토콜 | BSD |
+| [JSch (mwiede fork)](https://github.com/mwiede/jsch) | SSH 프로토콜 (JZlib · jBCrypt 포함) | BSD (jBCrypt 는 ISC) |
 | [Bouncy Castle](https://www.bouncycastle.org/) | Ed25519 등 암호 알고리즘 | MIT |
 | [AndroidX, Jetpack Compose, Material 3](https://developer.android.com/jetpack) | UI | Apache 2.0 |
+| [Kotlin, kotlinx.coroutines](https://kotlinlang.org/) | 언어 · 비동기 | Apache 2.0 |
 | [Apache MINA SSHD](https://mina.apache.org/sshd-project/) | 테스트용 SSH 서버(앱에는 포함되지 않음) | Apache 2.0 |
+
+앱의 ⚙ 설정 → 정보 → **오픈소스 라이선스** 에서 각 라이선스 원문을 볼 수 있습니다.
+
+## 라이선스
+
+[MIT](LICENSE). 자유롭게 쓰고 고치고 배포할 수 있습니다. 저작권 표시와 라이선스 문구만 남겨 주세요.
+
+DeskTerm 은 개인 프로젝트로 삼성전자, PuTTY 와 관련이 없습니다. Samsung DeX 는 삼성전자의 상표입니다.

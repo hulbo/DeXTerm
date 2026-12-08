@@ -85,7 +85,7 @@ fun HostsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("DeXTerm") },
+                title = { Text("DeskTerm") },
                 actions = {
                     TextButton(onClick = onKeys) {
                         Icon(Icons.Default.Lock, null)

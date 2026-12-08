@@ -35,7 +35,7 @@ object App {
     }
 }
 
-class DeXTermApp : Application() {
+class DeskTermApp : Application() {
     override fun onCreate() {
         super.onCreate()
         App.init(this)

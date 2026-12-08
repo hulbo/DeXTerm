@@ -10,14 +10,12 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- 터미널 벨(BEL) 진동 -->
     <uses-permission android:name="android.permission.VIBRATE" />
-    <!-- 설정 > "백그라운드에서 연결 유지" 버튼 -->
-    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
     <!-- 덱스·크롬북 등 터치스크린이 없는 환경에서도 설치 가능 -->
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
 
     <application
-        android:name=".DeXTermApp"
+        android:name=".DeskTermApp"
         android:allowBackup="false"
         android:fullBackupContent="false"
         android:icon="@mipmap/ic_launcher"
@@ -26,7 +24,7 @@
         android:supportsRtl="true"
         android:resizeableActivity="true"
         android:enableOnBackInvokedCallback="true"
-        android:theme="@style/Theme.DeXTerm"
+        android:theme="@style/Theme.DeskTerm"
         tools:targetApi="36">
 
         <!-- 삼성 덱스: 덱스 모드 전환·해상도 변경 때 앱을 재시작하지 않는다(세션 유지). -->
@@ -59,7 +57,7 @@
         <activity
             android:name=".TerminalActivity"
             android:exported="false"
-            android:theme="@style/Theme.DeXTerm.Terminal"
+            android:theme="@style/Theme.DeskTerm.Terminal"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode|fontScale|colorMode|touchscreen"
             android:windowSoftInputMode="adjustResize|stateUnchanged">
             <layout

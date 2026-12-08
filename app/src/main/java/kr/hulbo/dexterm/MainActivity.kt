@@ -18,10 +18,11 @@ import androidx.compose.runtime.setValue
 import kr.hulbo.dexterm.data.HostProfile
 import kr.hulbo.dexterm.data.QuickConnect
 import kr.hulbo.dexterm.ssh.SessionManager
-import kr.hulbo.dexterm.ui.DeXTermTheme
+import kr.hulbo.dexterm.ui.DeskTermTheme
 import kr.hulbo.dexterm.ui.HostEditScreen
 import kr.hulbo.dexterm.ui.HostsScreen
 import kr.hulbo.dexterm.ui.KeysScreen
+import kr.hulbo.dexterm.ui.LicensesScreen
 import kr.hulbo.dexterm.ui.SettingsScreen
 
 /** 첫 화면: 빠른 접속 · 저장된 호스트 · 열린 세션. 키 관리와 설정도 여기서 연다. */
@@ -32,6 +33,7 @@ class MainActivity : ComponentActivity() {
         data class Edit(val id: String?, val template: HostProfile? = null) : Screen
         data object Keys : Screen
         data object Settings : Screen
+        data object Licenses : Screen
     }
 
     private var screen by mutableStateOf<Screen>(Screen.Hosts)
@@ -43,7 +45,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) handleIntent(intent)
-        setContent { DeXTermTheme { Root() } }
+        setContent { DeskTermTheme { Root() } }
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -74,7 +76,9 @@ class MainActivity : ComponentActivity() {
         val sessions by SessionManager.sessions.collectAsState()
         val revision by SessionManager.revision.collectAsState()
 
-        BackHandler(enabled = screen != Screen.Hosts) { screen = Screen.Hosts }
+        BackHandler(enabled = screen != Screen.Hosts) {
+            screen = if (screen == Screen.Licenses) Screen.Settings else Screen.Hosts
+        }
 
         when (val s = screen) {
             Screen.Hosts -> HostsScreen(
@@ -105,7 +109,11 @@ class MainActivity : ComponentActivity() {
                 onBack = { screen = Screen.Hosts },
             )
             Screen.Keys -> KeysScreen(keys = keys, onBack = { screen = Screen.Hosts })
-            Screen.Settings -> SettingsScreen(onBack = { screen = Screen.Hosts })
+            Screen.Settings -> SettingsScreen(
+                onBack = { screen = Screen.Hosts },
+                onOpenLicenses = { screen = Screen.Licenses },
+            )
+            Screen.Licenses -> LicensesScreen(onBack = { screen = Screen.Settings })
         }
     }
 

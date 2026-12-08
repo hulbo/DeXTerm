@@ -220,7 +220,7 @@ class EditModeView(context: Context) : LinearLayout(context) {
 
     private fun copy(t: String) {
         if (t.isEmpty()) return
-        clipboard?.setPrimaryClip(ClipData.newPlainText("DeXTerm", t))
+        clipboard?.setPrimaryClip(ClipData.newPlainText("DeskTerm", t))
         if (android.os.Build.VERSION.SDK_INT < 33) Toast.makeText(context, R.string.copied, Toast.LENGTH_SHORT).show()
     }
 

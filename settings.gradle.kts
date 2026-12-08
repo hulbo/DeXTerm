@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "DeXTerm"
+rootProject.name = "DeskTerm"
 include(":app")

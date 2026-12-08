@@ -29,7 +29,7 @@ object ColorSchemes {
     }
 
     val DEFAULT = ColorScheme(
-        "dexterm", "DeXTerm 다크",
+        "dexterm", "DeskTerm 다크",
         build(
             intArrayOf(
                 0x2E3436, 0xCC0000, 0x4E9A06, 0xC4A000, 0x3465A4, 0x75507B, 0x06989A, 0xD3D7CF,

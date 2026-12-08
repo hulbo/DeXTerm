@@ -439,7 +439,7 @@ class TerminalView @JvmOverloads constructor(
         val r = selectionRange(emu) ?: return false
         val text = emu.getText(r.startRow, r.startCol, r.endRow, r.endCol)
         if (text.isEmpty()) return false
-        clipboard.setPrimaryClip(ClipData.newPlainText("DeXTerm", text))
+        clipboard.setPrimaryClip(ClipData.newPlainText("DeskTerm", text))
         // 안드로이드 13 부터는 시스템이 복사 알림을 직접 띄운다.
         if (showToast && Build.VERSION.SDK_INT < 33) host?.showMessage(context.getString(R.string.copied))
         return true

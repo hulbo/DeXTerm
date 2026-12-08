@@ -1,6 +1,5 @@
 package kr.hulbo.dexterm.ui
 
-import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.graphics.Typeface
@@ -63,6 +62,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kr.hulbo.dexterm.App
 import kr.hulbo.dexterm.BuildConfig
+import kr.hulbo.dexterm.data.AppLinks
 import kr.hulbo.dexterm.data.KeyTools
 import kr.hulbo.dexterm.data.KnownHostsStore
 import kr.hulbo.dexterm.data.Settings
@@ -78,7 +78,7 @@ private val SCROLLBACK_OPTIONS = listOf(1000, 2000, 5000, 10000, 20000, 50000)
 /** 앱 설정(글꼴·색·키보드·마우스·클립보드·알려진 호스트). */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsScreen(onBack: () -> Unit) {
+fun SettingsScreen(onBack: () -> Unit, onOpenLicenses: () -> Unit) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     val st = App.settings
@@ -231,12 +231,12 @@ fun SettingsScreen(onBack: () -> Unit) {
                         Text("백그라운드에서 연결 유지", style = MaterialTheme.typography.bodyLarge)
                         Text(
                             if (ignoringBattery) "배터리 최적화에서 제외되어 있습니다."
-                            else "다른 앱으로 오래 전환해도 끊기지 않게 하려면 배터리 최적화에서 제외하세요.",
+                            else "다른 앱으로 오래 전환해도 끊기지 않게 하려면 [설정 열기] → 배터리에서 '제한 없음'(또는 '최적화 안 함')을 고르세요.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                    if (!ignoringBattery) OutlinedButton(onClick = { requestIgnoreBattery(ctx) }) { Text("제외 요청") }
+                    if (!ignoringBattery) OutlinedButton(onClick = { openBatterySettings(ctx) }) { Text("설정 열기") }
                 }
 
                 HorizontalDivider(Modifier.padding(vertical = 6.dp))
@@ -260,16 +260,18 @@ fun SettingsScreen(onBack: () -> Unit) {
 
                 HorizontalDivider(Modifier.padding(vertical = 6.dp))
                 SectionTitle("정보")
-                Text("DeXTerm ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.bodyLarge)
+                Text("DeskTerm ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.bodyLarge)
                 Text(
-                    "안드로이드와 삼성 덱스용 무료 SSH 터미널.\n" +
-                        "오픈소스 구성요소: JSch (mwiede, BSD), Bouncy Castle (MIT), AndroidX · Jetpack Compose (Apache 2.0)",
+                    "휴대폰과 삼성 덱스에서 쓰는 무료 SSH 터미널. 광고가 없고, 개인정보를 모으지 않습니다.\n" +
+                        "삼성전자, PuTTY 와 관련이 없는 개인 프로젝트입니다. Samsung DeX 는 삼성전자의 상표입니다.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                TextButton(onClick = {
-                    runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/hulbo/DeXTerm"))) }
-                }) { Text("github.com/hulbo/DeXTerm") }
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    TextButton(onClick = onOpenLicenses) { Text("오픈소스 라이선스") }
+                    TextButton(onClick = { openUrl(ctx, AppLinks.PRIVACY) }) { Text("개인정보처리방침") }
+                }
+                TextButton(onClick = { openUrl(ctx, AppLinks.REPO) }) { Text(AppLinks.REPO.removePrefix("https://")) }
                 Spacer(Modifier.height(24.dp))
             }
         }
@@ -382,9 +384,12 @@ private fun resetFont(ctx: Context) {
 private fun isIgnoringBattery(ctx: Context): Boolean =
     ctx.getSystemService(PowerManager::class.java)?.isIgnoringBatteryOptimizations(ctx.packageName) == true
 
-@SuppressLint("BatteryLife")
-private fun requestIgnoreBattery(ctx: Context) {
-    val direct = Intent(android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:" + ctx.packageName))
+/**
+ * 앱 정보 화면을 연다. 사용자가 배터리 → '제한 없음' 을 직접 고른다.
+ * (바로 묻는 ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS 는 Google Play 가 제한하는 권한이 필요해 쓰지 않는다.)
+ */
+private fun openBatterySettings(ctx: Context) {
+    val details = Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + ctx.packageName))
     val list = Intent(android.provider.Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
-    runCatching { ctx.startActivity(direct) }.onFailure { runCatching { ctx.startActivity(list) } }
+    runCatching { ctx.startActivity(details) }.onFailure { runCatching { ctx.startActivity(list) } }
 }

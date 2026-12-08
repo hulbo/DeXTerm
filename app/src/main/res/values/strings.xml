@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">DeXTerm</string>
+    <string name="app_name">DeskTerm</string>
 
     <!-- 알림 -->
     <string name="channel_sessions">SSH 세션</string>

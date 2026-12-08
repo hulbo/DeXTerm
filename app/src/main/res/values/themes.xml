@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- 호스트 목록(Compose) 화면. 실제 색은 Compose 테마가 그린다. -->
-    <style name="Theme.DeXTerm" parent="android:Theme.Material.NoActionBar">
+    <style name="Theme.DeskTerm" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/window_bg</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
 
     <!-- 터미널 화면: 항상 어두운 배경. -->
-    <style name="Theme.DeXTerm.Terminal" parent="android:Theme.Material.NoActionBar">
+    <style name="Theme.DeskTerm.Terminal" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/terminal_bg</item>
         <item name="android:statusBarColor">@color/terminal_bar</item>
         <item name="android:navigationBarColor">@color/terminal_bg</item>
