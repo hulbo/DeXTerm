@@ -26,11 +26,11 @@ plugins {
 }
 
 android {
-    namespace = "kr.hulbo.dexterm"
+    namespace = "kr.hulbo.deskterm"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "kr.hulbo.dexterm"
+        applicationId = "kr.hulbo.deskterm"
         // Android 8.0+ — 삼성 덱스가 지원되는 모든 갤럭시 기기를 덮는다.
         minSdk = 26
         targetSdk = 36

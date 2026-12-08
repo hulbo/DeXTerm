@@ -2,7 +2,7 @@
 
 시행일: 2026년 12월 8일
 
-DeskTerm(이전 이름 DeXTerm, 패키지 `kr.hulbo.dexterm`)은 안드로이드 휴대폰과 삼성 덱스에서 쓰는 무료 SSH 터미널 앱입니다.
+DeskTerm(이전 이름 DeXTerm, 패키지 `kr.hulbo.deskterm`)은 안드로이드 휴대폰과 삼성 덱스에서 쓰는 무료 SSH 터미널 앱입니다.
 **DeskTerm 은 개인정보를 수집하지 않으며, 개발자에게 어떤 정보도 보내지 않습니다.**
 
 ## 1. 수집하는 정보
@@ -55,7 +55,7 @@ DeskTerm 은 서버 관리용 도구이며 아동을 대상으로 하지 않습�
 
 ## 9. 문의
 
-[GitHub Issues](https://github.com/hulbo/DeXTerm/issues) 로 알려 주세요.
+[GitHub Issues](https://github.com/hulbo/DeskTerm/issues) 로 알려 주세요.
 
 ---
 
@@ -63,7 +63,7 @@ DeskTerm 은 서버 관리용 도구이며 아동을 대상으로 하지 않습�
 
 Effective: December 8, 2026
 
-DeskTerm (formerly DeXTerm, package `kr.hulbo.dexterm`) is a free SSH terminal for Android phones and Samsung DeX.
+DeskTerm (formerly DeXTerm, package `kr.hulbo.deskterm`) is a free SSH terminal for Android phones and Samsung DeX.
 **DeskTerm does not collect personal data and sends nothing to the developer.**
 
 - **No collection.** The developer runs no servers for the app. There are no ads, analytics, crash reporting or tracking SDKs.
@@ -74,4 +74,4 @@ DeskTerm (formerly DeXTerm, package `kr.hulbo.dexterm`) is a free SSH terminal f
 - **Sharing.** None. Data is never sold or shared.
 - **Children.** The app is a server administration tool and is not directed at children.
 - **Changes** are posted on this page with a new effective date.
-- **Contact:** [GitHub Issues](https://github.com/hulbo/DeXTerm/issues).
+- **Contact:** [GitHub Issues](https://github.com/hulbo/DeskTerm/issues).

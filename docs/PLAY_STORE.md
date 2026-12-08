@@ -34,7 +34,7 @@ Play 에는 APK 대신 **AAB** 를 올립니다. 서명 정보는 APK 릴리스 
 결과: `app\build\outputs\bundle\release\app-release.aab`
 
 - 올릴 때마다 `app/build.gradle.kts` 의 `versionCode` 가 이전보다 커야 합니다.
-- 패키지 이름은 `kr.hulbo.dexterm` 입니다. **Play 에 한 번 올리면 바꿀 수 없습니다.** 앱 이름(DeskTerm)은 나중에도 바꿀 수 있습니다.
+- 패키지 이름은 `kr.hulbo.deskterm` 입니다. **Play 에 한 번 올리면 바꿀 수 없습니다.** 앱 이름(DeskTerm)은 나중에도 바꿀 수 있습니다.
 
 ## 3. 앱 서명: 지금 쓰는 서명 키 등록
 
@@ -98,7 +98,7 @@ DeskTerm 은 휴대폰, 태블릿, 삼성 덱스에서 쓰는 무료 SSH 터미�
 덱스와 물리 키보드에서는 화면 아래 특수키 줄을 숨기고 PC 처럼 키보드로 씁니다. 휴대폰 터치에서는 ESC, Ctrl, Alt, 방향키, F1~F12 특수키 줄이 나옵니다.
 
 ■ 오픈소스
-소스 코드: https://github.com/hulbo/DeXTerm (MIT 라이선스)
+소스 코드: https://github.com/hulbo/DeskTerm (MIT 라이선스)
 
 DeskTerm 은 개인이 만든 앱으로 삼성전자, PuTTY 와 관련이 없습니다. Samsung DeX 는 삼성전자의 상표입니다.
 ```
@@ -126,7 +126,7 @@ DeskTerm 은 개인이 만든 앱으로 삼성전자, PuTTY 와 관련이 없습
 
 | 항목 | 답변 |
 |---|---|
-| 개인정보처리방침 | `https://github.com/hulbo/DeXTerm/blob/main/docs/PRIVACY.md` (앱 ⚙ 설정 → 정보에도 연결되어 있음) |
+| 개인정보처리방침 | `https://github.com/hulbo/DeskTerm/blob/main/docs/PRIVACY.md` (앱 ⚙ 설정 → 정보에도 연결되어 있음) |
 | 광고 | 광고 없음 |
 | 앱 액세스 권한 | 모든 기능을 특별한 액세스 권한 없이 사용 가능 (앱 로그인 없음. SSH 서버는 사용자가 직접 입력) |
 | 콘텐츠 등급 | 설문에서 카테고리 **유틸리티·생산성·커뮤니케이션 또는 기타** → 폭력·선정성·도박 등 모두 **아니요**, 사용자끼리 콘텐츠를 주고받는 기능 **아니요** |

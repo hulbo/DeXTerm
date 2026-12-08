@@ -4,7 +4,7 @@
 
 **안드로이드 휴대폰과 삼성 덱스(DeX)에서 쓰는 PuTTY 같은 SSH 터미널.** 무료이고 광고가 없습니다.
 
-> 1.1.0 부터 이름이 **DeXTerm → DeskTerm** 으로 바뀌었습니다(DeX 는 삼성전자의 상표라서). 저장소 주소와 패키지 이름은 그대로라 이전 버전에서 그대로 업데이트됩니다.
+> 1.1.0 부터 이름이 **DeXTerm → DeskTerm** 으로 바뀌었습니다(DeX 는 삼성전자의 상표라서). 저장소 주소(`hulbo/DeskTerm`, 옛 주소로 들어와도 자동으로 넘어옴)와 패키지 이름(`kr.hulbo.deskterm`)도 바뀌어서, 1.0.x(DeXTerm)과는 **다른 앱으로 설치**됩니다. 저장한 호스트·키는 옮겨지지 않으니 새로 등록한 뒤 이전 DeXTerm 은 지우세요.
 
 앱 스토어의 SSH 앱들은 유료이거나, 복사·붙여넣기가 막혀 있거나, 붙여넣으려면 여러 번 눌러야 했습니다.
 DeskTerm 은 윈도우의 PuTTY 를 쓰던 그대로 **주소 하나 넣고 접속하고, 마우스로 긁으면 복사, 오른쪽 클릭이면 붙여넣기**가 되도록 만들었습니다.
@@ -14,7 +14,7 @@ DeskTerm 은 윈도우의 PuTTY 를 쓰던 그대로 **주소 하나 넣고 접�
 |---|---|
 | ![터미널](docs/images/terminal.png) | ![편집 모드](docs/images/edit-mode.png) |
 
-- 내려받기 → **[최신 릴리스의 APK](https://github.com/hulbo/DeXTerm/releases/latest)**
+- 내려받기 → **[최신 릴리스의 APK](https://github.com/hulbo/DeskTerm/releases/latest)**
 - 설치 방법 → **[docs/INSTALL.md](docs/INSTALL.md)**
 - 휴대폰 · 덱스에서 기능 하나씩 확인하기 → **[docs/TESTING.md](docs/TESTING.md)**
 - Google Play 에 올리기 → **[docs/PLAY_STORE.md](docs/PLAY_STORE.md)** · 개인정보처리방침 → **[docs/PRIVACY.md](docs/PRIVACY.md)**
@@ -136,8 +136,8 @@ TAB CTRL ALT ~  ←  ↓  →  PGDN  붙여넣기
 필요한 것: JDK 17, Android SDK(Platform 37, Build-Tools). Android Studio 가 있으면 SDK 는 이미 있습니다.
 
 ```powershell
-git clone https://github.com/hulbo/DeXTerm.git
-cd DeXTerm
+git clone https://github.com/hulbo/DeskTerm.git
+cd DeskTerm
 # local.properties 에 SDK 경로 (Android Studio 로 한 번 열면 자동 생성)
 #   sdk.dir=C\:\\Android\\Sdk
 .\gradlew.bat assembleDebug          # app\build\outputs\apk\debug\app-debug.apk
@@ -165,7 +165,7 @@ RELEASE_KEY_PASSWORD=...
 서버가 없어도 PC 에서 테스트용 SSH 서버를 띄워 에뮬레이터로 시험할 수 있습니다.
 
 ```powershell
-$env:DEXTERM_DEV_SERVER="600"   # 켜 둘 시간(초)
+$env:DESKTERM_DEV_SERVER="600"   # 켜 둘 시간(초)
 .\gradlew.bat :app:testDebugUnitTest --tests "*DevSshServer*"
 ```
 
@@ -175,7 +175,7 @@ $env:DEXTERM_DEV_SERVER="600"   # 켜 둘 시간(초)
 ## 프로젝트 구조
 
 ```
-app/src/main/java/kr/hulbo/dexterm/
+app/src/main/java/kr/hulbo/deskterm/
 ├── MainActivity.kt          호스트 목록·설정·키 화면 (Jetpack Compose)
 ├── TerminalActivity.kt      터미널 창: 탭, 툴바, 특수키 줄, 편집 모드, 메뉴
 ├── ssh/                     JSch 연결, 세션 관리, 포그라운드 서비스, PTY 모드, 문자셋 변환

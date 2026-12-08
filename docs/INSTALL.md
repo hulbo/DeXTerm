@@ -21,7 +21,7 @@ Android 8.0 이상의 휴대폰, 태블릿, 삼성 덱스에서 동작합니다.
 
 ### 가장 쉬운 방법: GitHub 릴리스에서 받기
 
-휴대폰 브라우저로 **[Releases](https://github.com/hulbo/DeXTerm/releases/latest)** 페이지를 열고 `DeskTerm-x.y.z.apk`(1.0.x 는 이전 이름 `DeXTerm-x.y.z.apk`) 를 누르면 휴대폰의 다운로드 폴더에 바로 받아집니다. 그다음 [2-2. 설치하기](#2-2-설치하기)로 가세요.
+휴대폰 브라우저로 **[Releases](https://github.com/hulbo/DeskTerm/releases/latest)** 페이지를 열고 `DeskTerm-x.y.z.apk`(1.0.x 는 이전 이름 `DeXTerm-x.y.z.apk`) 를 누르면 휴대폰의 다운로드 폴더에 바로 받아집니다. 그다음 [2-2. 설치하기](#2-2-설치하기)로 가세요.
 
 - 저장소가 **비공개**라면 휴대폰 브라우저에서 GitHub 에 로그인한 상태여야 받을 수 있습니다.
 - 받은 파일이 맞는지 확인하려면 릴리스 설명의 SHA-256 값과 비교하세요.
@@ -124,6 +124,7 @@ adb install -r app\build\outputs\apk\release\app-release.apk
 
 ## 6. 업데이트와 삭제
 
+- **1.0.x(DeXTerm)에서 1.1.0(DeskTerm)으로**: 이름과 함께 패키지 이름이 `kr.hulbo.deskterm` 으로 바뀌어 **다른 앱으로 설치**됩니다. 저장한 호스트·키는 옮겨지지 않으니 DeskTerm 에서 다시 등록하고, 다 옮겼으면 DeXTerm 을 지우세요. 앱에서 만든 SSH 키는 옮길 수 없으니 DeskTerm 에서 새 키를 만들어 서버에 다시 등록하세요(파일로 가져온 키는 같은 파일을 다시 가져오면 됩니다).
 - **업데이트**: 새 APK 를 같은 방법으로 설치하면 됩니다. 저장된 호스트, 키, 설정은 그대로 남습니다.
   단, **같은 서명 키로 만든 APK** 여야 합니다. 릴리스 서명 키(`signing/dexterm-release.jks`)와 비밀번호를 잃어버리면 이후 버전은 덮어 설치할 수 없으니 **따로 백업해 두세요.**
 - **삭제**: 앱 아이콘을 길게 누름 → **설치 삭제**. 저장된 호스트, 비밀번호, 개인키도 함께 지워집니다.
